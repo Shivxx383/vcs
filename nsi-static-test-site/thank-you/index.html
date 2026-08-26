@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You | NSI Analytics Test Site</title>
+  <meta name="description" content="10-page static website for testing NSI Analytics tracking." />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/config.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <div class="brand"><div class="logo">NSI</div><span>Analytics Test Site</span></div>
+      <nav class="nav"><a href="/">Home</a><a href="/about/">About</a><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/features/">Features</a><a href="/blog/">Blog</a><a href="/case-study/">Case Study</a><a href="/contact/">Contact</a><a href="/thank-you/" class="active">Thank You</a><a href="/privacy/">Privacy</a></nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Conversion page</div>
+      <h1>Test conversion destination page.</h1>
+      <p>Use this page as a fake thank-you route after contact or CTA testing.</p>
+      <div class="actions">
+        <button class="btn primary" onclick="trackDemoEvent('thank_you_cta_click', { page: '/thank-you/', label: 'Primary CTA' })">Track CTA Click</button>
+        <a class="btn secondary" href="/thank-you/" onclick="trackDemoEvent('navigate_to_thank_you', { from: '/thank-you/' })">Go to Thank You</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card"><h3>Real page path</h3><p>This route is <strong>/thank-you/</strong>. It should appear in analytics only after you visit it.</p></article>
+      <article class="card"><h3>Custom event</h3><p>Click the CTA button to test <code>window.nsi.track</code> events after the tracker loads.</p></article>
+      <article class="card"><h3>Fresh data</h3><p>No fake analytics is generated. Data appears only when the NSI tracker sends real events.</p></article>
+    </section>
+
+    <footer class="footer">Edit <code>config.js</code> with your real tracking ID and public tracker URL before final analytics testing.</footer>
+  </main>
+</body>
+</html>
